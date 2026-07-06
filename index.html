@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Шкала налоговой безопасности</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(145deg, #f5f9ff 0%, #e6edf7 100%);
+            font-family: 'Segoe UI', 'Inter', -apple-system, sans-serif;
+            padding: 24px;
+        }
+
+        .card {
+            max-width: 650px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 40px;
+            box-shadow: 0 25px 50px -10px rgba(0, 20, 40, 0.20);
+            padding: 30px 36px 32px;
+        }
+
+        .card-title {
+            font-weight: 500;
+            font-size: 1.4rem;
+            letter-spacing: -0.02em;
+            color: #0a1f33;
+            margin-bottom: 18px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .scale-wrapper {
+            width: 100%;
+            margin-bottom: 4px;
+        }
+
+        .scale-track {
+            width: 100%;
+            height: 6px;
+            background: #e5edf6;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .scale-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #4CAF50, #66BB6A);
+            border-radius: 20px;
+            transition: width 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 0 12px rgba(76, 175, 80, 0.25);
+        }
+
+        .scale-fill.hundred {
+            background: linear-gradient(90deg, #2e7d32, #43a047, #66bb6a);
+            box-shadow: 0 0 20px rgba(46, 125, 50, 0.5);
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(46, 125, 50, 0.4);
+            }
+            50% {
+                box-shadow: 0 0 35px rgba(46, 125, 50, 0.7);
+            }
+        }
+
+        .scale-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 4px;
+            font-size: 0.75rem;
+            font-weight: 450;
+            color: #6a8aa8;
+            letter-spacing: 0.01em;
+        }
+
+        .bottom-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 14px;
+            flex-wrap: nowrap;
+        }
+
+        .message {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 2px;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #0a1f33;
+            flex: 1 1 auto;
+            min-width: 0;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .message.visible {
+            opacity: 1;
+        }
+
+        .message .line1 {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            width: 100%;
+        }
+
+        .message .line2 {
+            font-size: 1.6rem;        /* крупный шрифт */
+            font-weight: 700;
+            color: #1b5e20;
+            letter-spacing: 0.02em;
+            line-height: 1.2;
+            margin-top: 2px;
+        }
+
+        .highlight-green {
+            color: #2b8c5e;
+            font-weight: 600;
+        }
+
+        .highlight-green.hundred-percent {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #1b5e20;
+            text-shadow: 0 0 12px rgba(27, 94, 32, 0.2);
+            display: inline-block;
+            transition: font-size 0.3s ease;
+        }
+
+        .btn-check {
+            background: #95CAFA;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            font-family: 'Segoe UI', 'Inter', sans-serif;
+            color: #0a1f33;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 4px 14px rgba(149, 202, 250, 0.35);
+            letter-spacing: 0.01em;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .btn-check:hover {
+            background: #7fb8ec;
+            transform: scale(1.02);
+            box-shadow: 0 8px 24px rgba(149, 202, 250, 0.45);
+        }
+
+        .btn-check:active {
+            transform: scale(0.97);
+        }
+
+        .btn-check:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        @media (max-width: 600px) {
+            .card {
+                padding: 20px 16px 22px;
+            }
+            .card-title {
+                font-size: 1.1rem;
+                margin-bottom: 14px;
+                white-space: normal;
+            }
+            .bottom-row {
+                flex-wrap: wrap;
+                gap: 8px;
+                margin-top: 12px;
+            }
+            .message {
+                font-size: 0.9rem;
+                align-items: center;
+                text-align: center;
+                flex: 1 1 100%;
+            }
+            .message .line1 {
+                white-space: normal;
+                text-align: center;
+            }
+            .highlight-green.hundred-percent {
+                font-size: 1.2rem;
+            }
+            .message .line2 {
+                font-size: 1.3rem;   /* на мобильных тоже крупно */
+            }
+            .btn-check {
+                padding: 8px 18px;
+                font-size: 0.85rem;
+                flex: 1 1 auto;
+                justify-content: center;
+            }
+            .scale-track {
+                height: 5px;
+            }
+            .scale-labels {
+                font-size: 0.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1 class="card-title">Шкала налоговой безопасности вашей компании</h1>
+
+    <div class="scale-wrapper">
+        <div class="scale-track">
+            <div class="scale-fill" id="scaleFill"></div>
+        </div>
+        <div class="scale-labels">
+            <span>0%</span>
+            <span>100%</span>
+        </div>
+    </div>
+
+    <div class="bottom-row">
+        <div class="message" id="statusMessage">
+            <span class="line1">
+                Ваш уровень налоговой безопасности <span class="highlight-green hundred-percent" id="percentDisplay">100%</span>
+            </span>
+            <span class="line2" id="congratsLine">Поздравляем!</span>
+        </div>
+        <button class="btn-check" id="checkBtn">
+            Проверить <span style="font-size: 1rem;">→</span>
+        </button>
+    </div>
+</div>
+
+<script>
+    (function() {
+        const fill = document.getElementById('scaleFill');
+        const checkBtn = document.getElementById('checkBtn');
+        const message = document.getElementById('statusMessage');
+        const percentDisplay = document.getElementById('percentDisplay');
+        const congratsLine = document.getElementById('congratsLine');
+
+        const TARGET_PERCENT = 100;
+        let isClicked = false;
+
+        window.addEventListener('DOMContentLoaded', function() {
+            fill.style.width = '0%';
+            fill.classList.remove('hundred');
+            message.classList.remove('visible');
+            checkBtn.disabled = false;
+            checkBtn.innerHTML = 'Проверить <span style="font-size: 1rem;">→</span>';
+            isClicked = false;
+        });
+
+        function handleCheck() {
+            if (isClicked) return;
+            isClicked = true;
+
+            fill.style.width = TARGET_PERCENT + '%';
+            fill.classList.add('hundred');
+
+            percentDisplay.textContent = TARGET_PERCENT + '%';
+            congratsLine.textContent = 'Поздравляем!';
+            message.classList.add('visible');
+
+            checkBtn.disabled = true;
+            checkBtn.innerHTML = 'Проверено ✓';
+        }
+
+        checkBtn.addEventListener('click', handleCheck);
+        checkBtn.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                handleCheck();
+            }
+        });
+    })();
+</script>
+
+</body>
+</html>
